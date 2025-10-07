@@ -6,7 +6,7 @@
 .technology h2 {
     text-align: center;
     font-size: 3.2em;
-    background: linear-gradient(45deg, var(--text) 30%, var(--secondary) 100%);
+    background: linear-gradient(95deg, #ffffff 0%, rgba(239, 230, 255, 0.9) 35%, var(--highlight) 70%, var(--accent) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -21,8 +21,8 @@
 }
 
 .tech-feature {
-    background: rgba(29, 185, 84, 0.05);
-    border: 1px solid rgba(29, 185, 84, 0.1);
+    background: rgba(var(--secondary-rgb), 0.05);
+    border: 1px solid rgba(var(--secondary-rgb), 0.1);
     border-radius: 15px;
     padding: 30px;
     transition: all 0.3s ease;
@@ -30,7 +30,7 @@
 
 .tech-feature:hover {
     transform: translateY(-5px);
-    background: rgba(29, 185, 84, 0.1);
+    background: rgba(var(--secondary-rgb), 0.1);
 }
 
 .tech-feature h3 {

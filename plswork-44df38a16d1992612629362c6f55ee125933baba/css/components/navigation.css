@@ -4,16 +4,19 @@
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.95);
+    background:
+        radial-gradient(circle at 10% 10%, rgba(var(--secondary-rgb), 0.25) 0%, transparent 65%),
+        radial-gradient(circle at 90% 0%, rgba(var(--highlight-rgb), 0.25) 0%, transparent 60%),
+        rgba(8, 2, 25, 0.92);
     padding: 12px 25px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     z-index: 1000;
     height: 60px;
     border-radius: 100px;
     width: 95%;
     max-width: 1300px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
     transition: none;
     backface-visibility: hidden;
     -webkit-font-smoothing: subpixel-antialiased;
@@ -47,7 +50,7 @@
 .nav-logo {
     font-size: 2em;
     font-weight: 800;
-    background: linear-gradient(45deg, var(--text) 30%, var(--secondary) 100%);
+    background: linear-gradient(95deg, #ffffff 0%, rgba(239, 230, 255, 0.9) 35%, var(--highlight) 70%, var(--accent) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -112,8 +115,8 @@
     top: 100%;
     left: 0;
     min-width: 200px;
-    background: rgba(18, 18, 18, 0.95);
-    border: 1px solid rgba(29, 185, 84, 0.1);
+    background: rgba(9, 3, 28, 0.95);
+    border: 1px solid rgba(var(--secondary-rgb), 0.15);
     border-radius: 8px;
     padding: 8px;
     opacity: 0;
@@ -144,8 +147,8 @@
 }
 
 .nav-dropdown a:hover {
-    background: rgba(29, 185, 84, 0.1);
-    color: var(--secondary);
+    background: rgba(var(--secondary-rgb), 0.15);
+    color: var(--highlight);
     transform: translateX(3px);
 }
 
@@ -154,18 +157,20 @@
 }
 
 .contact-btn {
-    background: var(--secondary);
-    color: var(--primary);
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+    color: var(--text);
     padding: 10px 20px;
-    border-radius: 8px;
+    border-radius: 999px;
     text-decoration: none;
     transition: all 0.3s ease;
     margin-left: 10px;
+    box-shadow: 0 14px 30px rgba(var(--secondary-rgb), 0.25);
 }
 
 .contact-btn:hover {
-    background: #1ed760;
+    background: linear-gradient(135deg, var(--highlight) 0%, var(--accent) 100%);
     transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(var(--highlight-rgb), 0.3);
 }
 
 /* Update responsive styles */
@@ -213,7 +218,7 @@
 }
 
 .nav-page.active {
-    color: var(--secondary);
+    color: var(--highlight);
     opacity: 1;
 }
 
@@ -224,7 +229,7 @@
     left: 15px;
     right: 15px;
     height: 2px;
-    background: var(--secondary);
+    background: var(--highlight);
     transform: scaleX(1);
 }
 

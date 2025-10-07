@@ -3,13 +3,18 @@
 
 /* Variables */
 :root {
-    --primary: #000000;
-    --secondary: #1DB954;  /* Spotify-like green for accents */
+    --primary: #040008;
+    --secondary: #b26eff;
+    --secondary-rgb: 178, 110, 255;
+    --accent: #5f8bff;
+    --accent-rgb: 95, 139, 255;
+    --highlight: #ff73d9;
+    --highlight-rgb: 255, 115, 217;
     --text: #FFFFFF;
-    --text-secondary: rgba(255, 255, 255, 0.7);
-    --dark-gray: #121212;
-    --medium-gray: #1E1E1E;
-    --light-gray: #404040;
+    --text-secondary: rgba(255, 255, 255, 0.72);
+    --dark-gray: #050010;
+    --medium-gray: #0c0426;
+    --light-gray: #2a1d55;
 }
 
 /* Base Styles */
@@ -22,7 +27,10 @@
 body {
     line-height: 1.6;
     color: var(--text, #FFFFFF);
-    background: var(--dark-gray, #121212);
+    background:
+        radial-gradient(circle at 20% 20%, rgba(var(--secondary-rgb), 0.28) 0%, transparent 55%),
+        radial-gradient(circle at 80% 0%, rgba(var(--highlight-rgb), 0.3) 0%, transparent 55%),
+        linear-gradient(180deg, #03000c 0%, #060022 50%, #020008 100%);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     animation: fadeIn 0.3s ease-in;
 }
@@ -71,47 +79,50 @@ p {
 
 /* Links */
 a {
-    color: var(--secondary);
+    color: var(--highlight);
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 a:hover {
-    color: #1ed760;
+    color: var(--secondary);
 }
 
 /* Buttons */
 button {
-    background: var(--secondary);
-    color: var(--primary);
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+    color: var(--text);
     border: none;
     padding: 12px 24px;
     border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
+    box-shadow: 0 15px 35px rgba(var(--secondary-rgb), 0.3);
 }
 
 button:hover {
-    background: #1ed760;
+    background: linear-gradient(135deg, var(--highlight) 0%, var(--accent) 100%);
     transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(var(--highlight-rgb), 0.35);
 }
 
 /* Form Elements */
 input, select, textarea {
-    background: var(--dark-gray);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(var(--secondary-rgb), 0.2);
     color: var(--text);
     padding: 12px 15px;
     border-radius: 8px;
     font-size: 1em;
     transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
 input:focus, select:focus, textarea:focus {
     outline: none;
     border-color: var(--secondary);
-    box-shadow: 0 0 0 2px rgba(29, 185, 84, 0.1);
+    box-shadow: 0 0 0 2px rgba(var(--secondary-rgb), 0.25);
 }
 
 /* Smooth Scrolling */
@@ -121,7 +132,7 @@ html {
 
 /* Add fallbacks for critical styles */
 body {
-    background-color: var(--dark-gray, #121212);
+    background-color: var(--dark-gray, #050010);
     color: var(--text, #FFFFFF);
 }
 
@@ -160,7 +171,7 @@ body {
 
 /* Selection */
 ::selection {
-    background: rgba(29, 185, 84, 0.2);
+    background: rgba(var(--secondary-rgb), 0.2);
     color: var(--text);
 }
 
@@ -193,11 +204,11 @@ section h2 {
     animation: floatText 6s ease-in-out infinite;
     position: relative;
     display: inline-block;
-    background: linear-gradient(45deg, var(--text) 30%, var(--secondary) 100%);
+    background: linear-gradient(95deg, #ffffff 0%, rgba(239, 230, 255, 0.9) 35%, var(--highlight) 70%, var(--accent) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 30px rgba(29, 185, 84, 0.1);
+    text-shadow: 0 0 35px rgba(var(--highlight-rgb), 0.2);
 }
 
 @keyframes floatText {
@@ -220,7 +231,7 @@ section h2 {
     left: 50%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, rgba(29, 185, 84, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(var(--highlight-rgb), 0.22) 0%, transparent 75%);
     filter: blur(20px);
     transform: translate(-50%, -50%);
     z-index: -1;
@@ -229,7 +240,7 @@ section h2 {
 
 .animated-word,
 .mission-statement {
-    background: linear-gradient(45deg, var(--text) 30%, var(--secondary) 100%);
+    background: linear-gradient(95deg, #ffffff 0%, rgba(239, 230, 255, 0.9) 35%, var(--highlight) 70%, var(--accent) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
