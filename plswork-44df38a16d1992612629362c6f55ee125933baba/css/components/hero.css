@@ -1,6 +1,9 @@
 /* Hero Section */
 .hero {
-    background: var(--dark-gray);
+    background:
+        radial-gradient(circle at 15% 20%, rgba(var(--secondary-rgb), 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 85% 15%, rgba(var(--highlight-rgb), 0.28) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(5, 0, 20, 0.95) 0%, rgba(7, 2, 30, 0.98) 40%, rgba(4, 0, 16, 1) 100%);
     color: var(--text);
     padding: 40px 0 60px;
     text-align: center;
@@ -14,6 +17,21 @@
     justify-content: center;
     overflow: hidden;
     position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1100px;
+    height: 1100px;
+    background: radial-gradient(circle at 50% 35%, rgba(var(--secondary-rgb), 0.5) 0%, rgba(var(--accent-rgb), 0.3) 40%, rgba(12, 3, 35, 0.6) 70%, transparent 100%);
+    filter: blur(80px);
+    opacity: 0.75;
+    z-index: 1;
+    pointer-events: none;
 }
 
 .hero .container {
@@ -49,7 +67,7 @@
 
 /* Remove individual word styling and combine into one */
 .hero h1 {
-    background: linear-gradient(45deg, var(--text) 30%, var(--secondary) 100%);
+    background: linear-gradient(95deg, #ffffff 0%, rgba(239, 230, 255, 0.9) 35%, var(--highlight) 70%, var(--accent) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -125,8 +143,8 @@
 }
 
 .hero-stat span {
-    background: rgba(29, 185, 84, 0.05);
-    border: 1px solid rgba(29, 185, 84, 0.1);
+    background: rgba(var(--secondary-rgb), 0.05);
+    border: 1px solid rgba(var(--secondary-rgb), 0.1);
     border-radius: 20px;
     padding: 8px 16px;
     display: inline-block;
@@ -138,9 +156,9 @@
 }
 
 .hero-stat:hover span {
-    background: rgba(29, 185, 84, 0.1);
-    border-color: rgba(29, 185, 84, 0.2);
-    box-shadow: 0 4px 12px rgba(29, 185, 84, 0.1);
+    background: rgba(var(--secondary-rgb), 0.1);
+    border-color: rgba(var(--secondary-rgb), 0.2);
+    box-shadow: 0 4px 12px rgba(var(--secondary-rgb), 0.1);
 }
 
 .hero-stat strong {
@@ -212,16 +230,17 @@
 .floating-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(40px);
-    opacity: 0.12;
+    filter: blur(60px);
+    opacity: 0.35;
     pointer-events: none;
     z-index: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(var(--secondary-rgb), 0.5) 0%, rgba(var(--accent-rgb), 0.25) 55%, transparent 100%);
 }
 
 .orb-1 {
     width: 400px;
     height: 400px;
-    background: var(--secondary);
+    background: radial-gradient(circle at 40% 40%, rgba(var(--secondary-rgb), 0.6) 0%, rgba(var(--accent-rgb), 0.25) 60%, transparent 100%);
     top: 10%;
     left: 5%;
     animation: float1 15s ease-in-out infinite;
@@ -230,7 +249,7 @@
 .orb-2 {
     width: 300px;
     height: 300px;
-    background: var(--secondary);
+    background: radial-gradient(circle at 50% 30%, rgba(var(--accent-rgb), 0.5) 0%, rgba(var(--highlight-rgb), 0.25) 65%, transparent 100%);
     top: 50%;
     right: 10%;
     animation: float2 12s ease-in-out infinite;
@@ -239,7 +258,7 @@
 .orb-3 {
     width: 250px;
     height: 250px;
-    background: var(--secondary);
+    background: radial-gradient(circle at 35% 35%, rgba(var(--highlight-rgb), 0.5) 0%, rgba(var(--secondary-rgb), 0.2) 60%, transparent 100%);
     bottom: 20%;
     left: 15%;
     animation: float3 14s ease-in-out infinite;
@@ -248,7 +267,7 @@
 .orb-4 {
     width: 200px;
     height: 200px;
-    background: var(--secondary);
+    background: radial-gradient(circle at 50% 20%, rgba(var(--accent-rgb), 0.55) 0%, rgba(var(--secondary-rgb), 0.25) 60%, transparent 100%);
     top: 30%;
     left: 40%;
     animation: float4 10s ease-in-out infinite;
@@ -257,7 +276,7 @@
 .orb-5 {
     width: 150px;
     height: 150px;
-    background: var(--secondary);
+    background: radial-gradient(circle at 30% 30%, rgba(var(--highlight-rgb), 0.45) 0%, rgba(var(--accent-rgb), 0.3) 65%, transparent 100%);
     bottom: 40%;
     right: 25%;
     animation: float5 8s ease-in-out infinite;
@@ -315,7 +334,7 @@
 .quote-text {
     font-size: 1.8em;
     font-weight: 700;
-    background: linear-gradient(45deg, var(--text) 30%, var(--secondary) 100%);
+    background: linear-gradient(95deg, #ffffff 0%, rgba(239, 230, 255, 0.9) 35%, var(--highlight) 70%, var(--accent) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;

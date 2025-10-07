@@ -18,7 +18,7 @@
     background: linear-gradient(165deg, rgba(30, 30, 30, 0.95) 0%, rgba(18, 18, 18, 0.98) 100%);
     padding: 40px;
     border-radius: 20px;
-    border: 1px solid rgba(29, 185, 84, 0.15);
+    border: 1px solid rgba(var(--secondary-rgb), 0.15);
     max-width: 600px;
     width: 90%;
 }
@@ -52,7 +52,7 @@
 }
 
 .transaction-icon.received {
-    background: rgba(29, 185, 84, 0.1);
+    background: rgba(var(--secondary-rgb), 0.1);
     color: var(--secondary);
 }
 
@@ -103,7 +103,7 @@
     font-size: 3.2em;
     text-align: center;
     margin: 0 0 60px 0;
-    background: linear-gradient(45deg, var(--text) 30%, var(--secondary) 100%);
+    background: linear-gradient(95deg, #ffffff 0%, rgba(239, 230, 255, 0.9) 35%, var(--highlight) 70%, var(--accent) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -117,7 +117,7 @@
     margin: 0 auto 20px;
     background: linear-gradient(165deg, rgba(30, 30, 30, 0.9) 0%, rgba(18, 18, 18, 0.95) 100%);
     border-radius: 20px;
-    border: 1px solid rgba(29, 185, 84, 0.15);
+    border: 1px solid rgba(var(--secondary-rgb), 0.15);
     padding: 30px;
     text-align: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -158,19 +158,19 @@
     gap: 15px;
     margin-bottom: 20px;
     padding: 15px;
-    background: rgba(29, 185, 84, 0.05);
+    background: rgba(var(--secondary-rgb), 0.05);
     border-radius: 10px;
     transition: all 0.3s ease;
 }
 
 .wallet-instructions li:hover {
-    background: rgba(29, 185, 84, 0.1);
+    background: rgba(var(--secondary-rgb), 0.1);
     transform: translateX(5px);
 }
 
 .step {
-    background: var(--secondary);
-    color: var(--primary);
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+    color: var(--text);
     width: 24px;
     height: 24px;
     border-radius: 50%;
@@ -197,7 +197,7 @@
 }
 
 .metamask-link:hover {
-    color: #1ed760;
+    color: var(--highlight);
 }
 
 .external-link {
@@ -275,7 +275,7 @@
 .dashboard-card {
     background: linear-gradient(165deg, rgba(30, 30, 30, 0.9) 0%, rgba(18, 18, 18, 0.95) 100%);
     border-radius: 20px;
-    border: 1px solid rgba(29, 185, 84, 0.15);
+    border: 1px solid rgba(var(--secondary-rgb), 0.15);
     padding: 30px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(10px);
@@ -292,7 +292,7 @@
     color: var(--text);
     margin-bottom: 20px;
     padding-bottom: 15px;
-    border-bottom: 1px solid rgba(29, 185, 84, 0.1);
+    border-bottom: 1px solid rgba(var(--secondary-rgb), 0.1);
 }
 
 /* Balance Card */
@@ -334,7 +334,7 @@
 }
 
 .token-item:hover {
-    background: rgba(29, 185, 84, 0.05);
+    background: rgba(var(--secondary-rgb), 0.05);
 }
 
 .token-info {
@@ -407,6 +407,6 @@
     padding: 30px;
     background: rgba(18, 18, 18, 0.95);
     border-radius: 15px;
-    border: 1px solid rgba(29, 185, 84, 0.1);
+    border: 1px solid rgba(var(--secondary-rgb), 0.1);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 } 
